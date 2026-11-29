@@ -1,12 +1,11 @@
-﻿
-using Microsoft.Data.SqlClient;
+﻿using Microsoft.Data.SqlClient;
 
 namespace QuanLyCuaHangThietBiCongNghe.DAL
 {
     public static class DbConnectionFactory
     {
-        private const string ConnectionString =
-            @"Server=(localdb)\MSSQLLocalDB;Database=QuanLyCuaHangThietBiCongNghe;Integrated Security=True;TrustServerCertificate=True;";
+        private static readonly string ConnectionString =
+            @"Data Source=DESKTOP-77LDJ9V\SQLEXPRESS;Initial Catalog=QuanLyCuaHangThietBiCongNghe;Integrated Security=True;TrustServerCertificate=True";
 
         public static SqlConnection CreateConnection()
         {
