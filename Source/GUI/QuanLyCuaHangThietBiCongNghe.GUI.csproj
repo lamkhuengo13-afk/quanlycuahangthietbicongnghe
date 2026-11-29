@@ -1,5 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
@@ -9,8 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\QuanLyCuaHangThietBiCongNghe.BUS\QuanLyCuaHangThietBiCongNghe.BUS.csproj" />
-    <ProjectReference Include="..\QuanLyCuaHangThietBiCongNghe.DTO\QuanLyCuaHangThietBiCongNghe.DTO.csproj" />
+    <ProjectReference Include="..\BUS\QuanLyCuaHangThietBiCongNghe.BUS.csproj" />
+    <ProjectReference Include="..\DTO\QuanLyCuaHangThietBiCongNghe.DTO.csproj" />
   </ItemGroup>
-
 </Project>
