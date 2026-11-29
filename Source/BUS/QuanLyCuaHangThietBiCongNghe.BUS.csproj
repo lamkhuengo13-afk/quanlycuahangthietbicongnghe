@@ -1,4 +1,5 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -7,8 +8,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\QuanLyCuaHangThietBiCongNghe.DAL\QuanLyCuaHangThietBiCongNghe.DAL.csproj" />
-    <ProjectReference Include="..\QuanLyCuaHangThietBiCongNghe.DTO\QuanLyCuaHangThietBiCongNghe.DTO.csproj" />
+    <ProjectReference Include="..\DAL\QuanLyCuaHangThietBiCongNghe.DAL.csproj" />
+    <ProjectReference Include="..\DTO\QuanLyCuaHangThietBiCongNghe.DTO.csproj" />
   </ItemGroup>
 
 </Project>
