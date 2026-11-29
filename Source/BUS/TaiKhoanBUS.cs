@@ -1,4 +1,4 @@
-﻿
+
 using System;
 using System.Data;
 using System.Linq;
@@ -16,13 +16,60 @@ namespace QuanLyCuaHangThietBiCongNghe.BUS
 
         public const int DoDaiMatKhauToiThieu = 6;
 
-        // Danh sách nhân viên đang làm việc, chưa có tài khoản
+        // Đăng nhập bằng tên đăng nhập và mật khẩu.
+        public TaiKhoanDTO DangNhap(string tenDangNhap, string matKhau)
+        {
+            if (string.IsNullOrWhiteSpace(tenDangNhap)
+                || string.IsNullOrEmpty(matKhau))
+            {
+                return null!;
+            }
+
+            // Lấy tài khoản theo tên đăng nhập.
+            TaiKhoanDTO taiKhoan =
+                taiKhoanDAL.GetByUsername(tenDangNhap.Trim());
+
+            // Tài khoản không tồn tại hoặc đã bị khóa.
+            if (taiKhoan == null || !taiKhoan.TrangThai)
+            {
+                return null!;
+            }
+
+            // Kiểm tra mật khẩu bằng PBKDF2.
+            if (!MatKhauHelper.VerifyPassword(
+                matKhau,
+                taiKhoan.MatKhauHash))
+            {
+                return null!;
+            }
+
+            // Lấy thông tin nhân viên liên kết với tài khoản.
+            NhanVienDTO nhanVien =
+                nhanVienDAL.GetById(taiKhoan.MaNhanVien);
+
+            // Không cho đăng nhập nếu nhân viên không tồn tại
+            // hoặc đã ngừng hoạt động.
+            if (nhanVien == null || !nhanVien.TrangThai)
+            {
+                return null!;
+            }
+
+            // Bổ sung họ tên nhân viên vào DTO.
+            taiKhoan.HoTenNhanVien = nhanVien.HoTen;
+
+            // Lưu phiên đăng nhập hiện tại.
+            PhienDangNhap.TaiKhoanHienTai = taiKhoan;
+
+            return taiKhoan;
+        }
+
+        // Danh sách nhân viên đang làm việc, chưa có tài khoản.
         public DataTable GetEmployeesWithoutAccount()
         {
             return nhanVienDAL.GetEmployeesWithoutAccount();
         }
 
-        // Đăng kí tài khoản cho nhân viên (mục 3.2.2 - Bước 5 đến Bước 9)
+        // Đăng ký tài khoản cho nhân viên.
         public bool Register(
             string maNhanVien,
             string tenDangNhap,
@@ -32,14 +79,13 @@ namespace QuanLyCuaHangThietBiCongNghe.BUS
         {
             message = string.Empty;
 
-            // Chỉ Người quản lý được tạo tài khoản
+            // Chỉ Người quản lý được tạo tài khoản.
             if (!PhienDangNhap.LaQuanLy)
             {
                 message = "Chỉ Người quản lý mới được tạo tài khoản.";
                 return false;
             }
 
-            // Bước 5: kiểm tra dữ liệu bắt buộc và mật khẩu
             if (string.IsNullOrWhiteSpace(maNhanVien))
             {
                 message = "Vui lòng chọn nhân viên cần cấp tài khoản.";
@@ -93,7 +139,6 @@ namespace QuanLyCuaHangThietBiCongNghe.BUS
 
             try
             {
-                // Bước 6: kiểm tra nhân viên và tên đăng nhập
                 NhanVienDTO nhanVien = nhanVienDAL.GetById(maNhanVien);
 
                 if (nhanVien == null)
@@ -120,8 +165,6 @@ namespace QuanLyCuaHangThietBiCongNghe.BUS
                     return false;
                 }
 
-                // Bước 7 - 8: băm mật khẩu có Salt,
-                // vai trò mặc định Employee, trạng thái hoạt động
                 TaiKhoanDTO taiKhoan = new TaiKhoanDTO
                 {
                     MaNhanVien = maNhanVien,
@@ -134,9 +177,8 @@ namespace QuanLyCuaHangThietBiCongNghe.BUS
 
                 if (taiKhoanDAL.Insert(taiKhoan))
                 {
-                    // Bước 9
-                    message = "Tạo tài khoản \"" + tenDangNhap + "\" cho nhân viên "
-                        + nhanVien.HoTen + " thành công.";
+                    message = "Tạo tài khoản \"" + tenDangNhap
+                        + "\" cho nhân viên " + nhanVien.HoTen + " thành công.";
                     return true;
                 }
 
@@ -145,7 +187,6 @@ namespace QuanLyCuaHangThietBiCongNghe.BUS
             }
             catch (SqlException ex) when (ex.Number == 2627 || ex.Number == 2601)
             {
-                // Vi phạm UNIQUE: có người vừa tạo cùng lúc
                 message = "Tên đăng nhập đã tồn tại hoặc nhân viên đã có tài khoản.";
                 return false;
             }
