@@ -1,6 +1,6 @@
 <Solution>
-  <Project Path="../QuanLyCuaHangThietBiCongNghe.BUS/QuanLyCuaHangThietBiCongNghe.BUS.csproj" />
-  <Project Path="../QuanLyCuaHangThietBiCongNghe.DAL/QuanLyCuaHangThietBiCongNghe.DAL.csproj" />
-  <Project Path="../QuanLyCuaHangThietBiCongNghe.DTO/QuanLyCuaHangThietBiCongNghe.DTO.csproj" />
+  <Project Path="../BUS/QuanLyCuaHangThietBiCongNghe.BUS.csproj" />
+  <Project Path="../DAL/QuanLyCuaHangThietBiCongNghe.DAL.csproj" />
+  <Project Path="../DTO/QuanLyCuaHangThietBiCongNghe.DTO.csproj" />
   <Project Path="QuanLyCuaHangThietBiCongNghe.GUI.csproj" />
 </Solution>
