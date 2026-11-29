@@ -1,89 +1,172 @@
-﻿using System;
+﻿using Microsoft.Data.SqlClient;
+using System;
 using System.Data;
-using Microsoft.Data.SqlClient;
 using QuanLyCuaHangThietBiCongNghe.DTO;
 
 namespace QuanLyCuaHangThietBiCongNghe.DAL
 {
     public class TaiKhoanDAL
     {
-        public TaiKhoanDTO DangNhap(string tenDangNhap, string matKhauHash)
+        // Kiểm tra tên đăng nhập đã tồn tại chưa (UQ_TaiKhoan_TenDangNhap).
+        public bool IsUsernameExists(string tenDangNhap)
         {
-            using (SqlConnection conn = DbConnectionFactory.CreateConnection())
-            {
-                conn.Open();
-                string sql = @"SELECT tk.MaTaiKhoan, tk.MaNhanVien, nv.HoTen, tk.TenDangNhap, tk.VaiTro, tk.TrangThai
-                               FROM TaiKhoan tk
-                               INNER JOIN NhanVien nv ON tk.MaNhanVien = nv.MaNhanVien
-                               WHERE tk.TenDangNhap = @User AND tk.MatKhauHash = @Pass AND tk.TrangThai = 1 AND nv.TrangThai = 1";
+            string query = @"
+                SELECT COUNT(*)
+                FROM TaiKhoan
+                WHERE TenDangNhap = @TenDangNhap;";
 
-                using (SqlCommand cmd = new SqlCommand(sql, conn))
+            using (SqlConnection connection = DbConnectionFactory.CreateConnection())
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.Add("@TenDangNhap", SqlDbType.VarChar, 50)
+                    .Value = tenDangNhap;
+
+                connection.Open();
+
+                return Convert.ToInt32(command.ExecuteScalar()) > 0;
+            }
+        }
+
+        // Kiểm tra nhân viên đã có tài khoản chưa (UQ_TaiKhoan_MaNhanVien).
+        public bool HasAccount(string maNhanVien)
+        {
+            string query = @"
+                SELECT COUNT(*)
+                FROM TaiKhoan
+                WHERE MaNhanVien = @MaNhanVien;";
+
+            using (SqlConnection connection = DbConnectionFactory.CreateConnection())
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.Add("@MaNhanVien", SqlDbType.VarChar, 10)
+                    .Value = maNhanVien;
+
+                connection.Open();
+
+                return Convert.ToInt32(command.ExecuteScalar()) > 0;
+            }
+        }
+
+        // Lấy tài khoản theo tên đăng nhập (dùng cho Form đăng nhập).
+        public TaiKhoanDTO GetByUsername(string tenDangNhap)
+        {
+            string query = @"
+                SELECT
+                    MaTaiKhoan,
+                    MaNhanVien,
+                    TenDangNhap,
+                    MatKhauHash,
+                    VaiTro,
+                    TrangThai,
+                    NgayTao
+                FROM TaiKhoan
+                WHERE TenDangNhap = @TenDangNhap;";
+
+            using (SqlConnection connection = DbConnectionFactory.CreateConnection())
+            using (SqlCommand command = new SqlCommand(query, connection))
+            {
+                command.Parameters.Add("@TenDangNhap", SqlDbType.VarChar, 50)
+                    .Value = tenDangNhap;
+
+                connection.Open();
+
+                using (SqlDataReader reader = command.ExecuteReader())
                 {
-                    cmd.Parameters.AddWithValue("@User", tenDangNhap);
-                    cmd.Parameters.AddWithValue("@Pass", matKhauHash);
-                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    if (reader.Read())
                     {
-                        if (reader.Read())
+                        return new TaiKhoanDTO
                         {
-                            return new TaiKhoanDTO
-                            {
-                                MaTaiKhoan = reader["MaTaiKhoan"].ToString(),
-                                MaNhanVien = reader["MaNhanVien"].ToString(),
-                                HoTenNhanVien = reader["HoTen"].ToString(),
-                                TenDangNhap = reader["TenDangNhap"].ToString(),
-                                VaiTro = reader["VaiTro"].ToString(),
-                                TrangThai = Convert.ToBoolean(reader["TrangThai"])
-                            };
-                        }
+                            MaTaiKhoan = reader["MaTaiKhoan"].ToString() ?? string.Empty,
+                            MaNhanVien = reader["MaNhanVien"].ToString() ?? string.Empty,
+                            TenDangNhap = reader["TenDangNhap"].ToString() ?? string.Empty,
+                            MatKhauHash = reader["MatKhauHash"].ToString() ?? string.Empty,
+                            VaiTro = reader["VaiTro"].ToString() ?? string.Empty,
+                            TrangThai = Convert.ToBoolean(reader["TrangThai"]),
+                            NgayTao = Convert.ToDateTime(reader["NgayTao"])
+                        };
                     }
                 }
             }
+
             return null;
         }
 
-        public DataTable LayNhanVienChuaCoTaiKhoan()
+        // Thêm tài khoản. Mã tài khoản (TK001, TK002...) được sinh trong
+        // cùng giao dịch với lệnh INSERT, khóa bảng trong lúc sinh mã
+        // để hai người tạo cùng lúc không bị trùng mã.
+        public bool Insert(TaiKhoanDTO taiKhoan)
         {
-            using (SqlConnection conn = DbConnectionFactory.CreateConnection())
+            using (SqlConnection connection = DbConnectionFactory.CreateConnection())
             {
-                string sql = @"SELECT MaNhanVien, MaNhanVien + ' - ' + HoTen AS HienThi
-                               FROM NhanVien
-                               WHERE TrangThai = 1 AND MaNhanVien NOT IN (SELECT MaNhanVien FROM TaiKhoan)";
-                SqlDataAdapter da = new SqlDataAdapter(sql, conn);
-                DataTable dt = new DataTable();
-                da.Fill(dt);
-                return dt;
-            }
-        }
+                connection.Open();
 
-        public bool KiemTraTonTaiTenDangNhap(string tenDangNhap)
-        {
-            using (SqlConnection conn = DbConnectionFactory.CreateConnection())
-            {
-                conn.Open();
-                SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM TaiKhoan WHERE TenDangNhap = @User", conn);
-                cmd.Parameters.AddWithValue("@User", tenDangNhap);
-                return (int)cmd.ExecuteScalar() > 0;
-            }
-        }
-
-        public bool DangKyTaiKhoan(TaiKhoanDTO tk)
-        {
-            using (SqlConnection conn = DbConnectionFactory.CreateConnection())
-            {
-                conn.Open();
-                SqlCommand cmdCount = new SqlCommand("SELECT COUNT(*) FROM TaiKhoan", conn);
-                int nextId = (int)cmdCount.ExecuteScalar() + 1;
-                string maTK = "TK" + nextId.ToString("D3");
-
-                string sql = @"INSERT INTO TaiKhoan (MaTaiKhoan, MaNhanVien, TenDangNhap, MatKhauHash, VaiTro, TrangThai, NgayTao)
-                               VALUES (@MaTK, @MaNV, @User, @Pass, 'Employee', 1, GETDATE())";
-                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                using (SqlTransaction transaction =
+                    connection.BeginTransaction(IsolationLevel.Serializable))
                 {
-                    cmd.Parameters.AddWithValue("@MaTK", maTK);
-                    cmd.Parameters.AddWithValue("@MaNV", tk.MaNhanVien);
-                    cmd.Parameters.AddWithValue("@User", tk.TenDangNhap);
-                    cmd.Parameters.AddWithValue("@Pass", tk.MatKhauHash);
-                    return cmd.ExecuteNonQuery() > 0;
+                    try
+                    {
+                        using (SqlCommand command = new SqlCommand(@"
+                            SELECT ISNULL(
+                                MAX(TRY_CONVERT(INT, SUBSTRING(MaTaiKhoan, 3, LEN(MaTaiKhoan)))),
+                                0
+                            ) + 1
+                            FROM TaiKhoan WITH (UPDLOCK, HOLDLOCK)
+                            WHERE MaTaiKhoan LIKE 'TK[0-9]%';", connection, transaction))
+                        {
+                            int nextNumber = Convert.ToInt32(command.ExecuteScalar());
+                            taiKhoan.MaTaiKhoan = "TK" + nextNumber.ToString("D3");
+                        }
+
+                        int soDong;
+
+                        using (SqlCommand command = new SqlCommand(@"
+                            INSERT INTO TaiKhoan
+                            (
+                                MaTaiKhoan,
+                                MaNhanVien,
+                                TenDangNhap,
+                                MatKhauHash,
+                                VaiTro,
+                                TrangThai,
+                                NgayTao
+                            )
+                            VALUES
+                            (
+                                @MaTaiKhoan,
+                                @MaNhanVien,
+                                @TenDangNhap,
+                                @MatKhauHash,
+                                @VaiTro,
+                                @TrangThai,
+                                @NgayTao
+                            );", connection, transaction))
+                        {
+                            command.Parameters.Add("@MaTaiKhoan", SqlDbType.VarChar, 10)
+                                .Value = taiKhoan.MaTaiKhoan;
+                            command.Parameters.Add("@MaNhanVien", SqlDbType.VarChar, 10)
+                                .Value = taiKhoan.MaNhanVien;
+                            command.Parameters.Add("@TenDangNhap", SqlDbType.VarChar, 50)
+                                .Value = taiKhoan.TenDangNhap;
+                            command.Parameters.Add("@MatKhauHash", SqlDbType.NVarChar, 255)
+                                .Value = taiKhoan.MatKhauHash;
+                            command.Parameters.Add("@VaiTro", SqlDbType.VarChar, 20)
+                                .Value = taiKhoan.VaiTro;
+                            command.Parameters.Add("@TrangThai", SqlDbType.Bit)
+                                .Value = taiKhoan.TrangThai;
+                            command.Parameters.Add("@NgayTao", SqlDbType.DateTime2)
+                                .Value = taiKhoan.NgayTao;
+
+                            soDong = command.ExecuteNonQuery();
+                        }
+
+                        transaction.Commit();
+                        return soDong > 0;
+                    }
+                    catch
+                    {
+                        transaction.Rollback();
+                        throw;
+                    }
                 }
             }
         }
