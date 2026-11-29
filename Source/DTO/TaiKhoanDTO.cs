@@ -1,11 +1,11 @@
-﻿
+
 using System;
 
 namespace QuanLyCuaHangThietBiCongNghe.DTO
 {
     public class TaiKhoanDTO
     {
-        // Giá trị hợp lệ của cột VaiTro (CK_TaiKhoan_VaiTro)
+        // Giá trị hợp lệ của cột VaiTro
         public const string VaiTroQuanLy = "Manager";
         public const string VaiTroNhanVien = "Employee";
 
@@ -22,5 +22,8 @@ namespace QuanLyCuaHangThietBiCongNghe.DTO
         public bool TrangThai { get; set; } = true;
 
         public DateTime NgayTao { get; set; } = DateTime.Now;
+
+        // Họ tên nhân viên liên kết với tài khoản
+        public string HoTenNhanVien { get; set; } = string.Empty;
     }
 }
