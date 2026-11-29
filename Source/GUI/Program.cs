@@ -12,7 +12,8 @@ namespace QuanLyCuaHangThietBiCongNghe
         {
             ApplicationConfiguration.Initialize();
 
-            Application.Run(new FrmNhapHang());
+            // Khởi chạy hệ thống từ màn hình đăng nhập.
+            Application.Run(new FrmLogin());
         }
     }
 }
