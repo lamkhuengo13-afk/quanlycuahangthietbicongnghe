@@ -52,7 +52,7 @@ AND NOT EXISTS (
     WHERE MaTaiKhoan = 'TK003'
       AND MaNhanVien = 'NV006'
       AND TenDangNhap = 'linhnh'
-      AND MatKhauHash = 'PBKDF2$100000$j2s5GBMv2apb7DeZ7mzeLw==$ZPlnhxWntcrPzdvnEhsrZpB34LgNcrIgJywRkOGVtXQ='
+      AND MatKhauHash = 'PBKDF2$100000$j2s5GBMv2apb7DeZ7mzeLw==$xzipK6bzAwPKqewrj1hIowh8lFdFxaNNXZIc1fDE1js='
       AND VaiTro = 'Employee'
       AND TrangThai = 1
 )
@@ -102,7 +102,7 @@ BEGIN
     (MaTaiKhoan, MaNhanVien, TenDangNhap, MatKhauHash, VaiTro, TrangThai, NgayTao)
     VALUES
     ('TK003', 'NV006', 'linhnh',
-     'PBKDF2$100000$j2s5GBMv2apb7DeZ7mzeLw==$ZPlnhxWntcrPzdvnEhsrZpB34LgNcrIgJywRkOGVtXQ=',
+     'PBKDF2$100000$j2s5GBMv2apb7DeZ7mzeLw==$xzipK6bzAwPKqewrj1hIowh8lFdFxaNNXZIc1fDE1js=',
      'Employee', 1, '2026-11-30T01:49:03.8535957');
 END;
 
