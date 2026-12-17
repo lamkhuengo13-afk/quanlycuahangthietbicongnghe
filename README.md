@@ -2,14 +2,6 @@
 
 Ứng dụng desktop hỗ trợ bán hàng, nhập hàng, quản lý sản phẩm và nhân viên cho cửa hàng thiết bị công nghệ. Đồ án học phần **Lập trình .NET**, xây dựng bằng C#, Windows Forms và SQL Server theo kiến trúc 3-Tier.
 
-| Thông tin | Nội dung |
-|---|---|
-| Loại ứng dụng | Windows Forms (desktop) |
-| Nền tảng | .NET 10 |
-| Cơ sở dữ liệu | SQL Server LocalDB – `QuanLyCuaHangThietBiCongNghe` |
-| Kiến trúc | 3-Tier: GUI – BUS – DAL, trao đổi dữ liệu bằng DTO |
-| Trạng thái | Đang trong quá trình xây dựng và hoàn thiện |
-
 ## Mục lục
 
 1. [Giới thiệu dự án](#1-giới-thiệu-dự-án)
