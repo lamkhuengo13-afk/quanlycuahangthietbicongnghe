@@ -49,6 +49,7 @@ namespace QuanLyCuaHangThietBiCongNghe.GUI.Forms
         private Button btnLuuPhieuNhap;
         private Button btnLamMoi;
         private Button btnHuy;
+        private FlowLayoutPanel pnlNut;
 
         protected override void Dispose(bool disposing)
         {
@@ -100,6 +101,7 @@ namespace QuanLyCuaHangThietBiCongNghe.GUI.Forms
             btnLuuPhieuNhap = new Button();
             btnLamMoi = new Button();
             btnHuy = new Button();
+            pnlNut = new FlowLayoutPanel();
             mainLayout.SuspendLayout();
             pnlHeader.SuspendLayout();
             grpThongTin.SuspendLayout();
@@ -108,6 +110,7 @@ namespace QuanLyCuaHangThietBiCongNghe.GUI.Forms
             tblSanPham.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvChiTietNhap).BeginInit();
             pnlFooter.SuspendLayout();
+            pnlNut.SuspendLayout();
             SuspendLayout();
             // 
             // mainLayout
@@ -441,9 +444,9 @@ namespace QuanLyCuaHangThietBiCongNghe.GUI.Forms
             btnThemSanPham.FlatStyle = FlatStyle.Flat;
             btnThemSanPham.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnThemSanPham.ForeColor = Color.White;
-            btnThemSanPham.Location = new Point(1046, 83);
+            btnThemSanPham.Location = new Point(1011, 83);
             btnThemSanPham.Name = "btnThemSanPham";
-            btnThemSanPham.Size = new Size(155, 34);
+            btnThemSanPham.Size = new Size(190, 34);
             btnThemSanPham.TabIndex = 8;
             btnThemSanPham.Text = "+ THÊM SẢN PHẨM";
             btnThemSanPham.UseVisualStyleBackColor = false;
@@ -536,9 +539,7 @@ namespace QuanLyCuaHangThietBiCongNghe.GUI.Forms
             pnlFooter.BackColor = Color.White;
             pnlFooter.Controls.Add(lblTong);
             pnlFooter.Controls.Add(lblTongTien);
-            pnlFooter.Controls.Add(btnLuuPhieuNhap);
-            pnlFooter.Controls.Add(btnLamMoi);
-            pnlFooter.Controls.Add(btnHuy);
+            pnlFooter.Controls.Add(pnlNut);
             pnlFooter.Dock = DockStyle.Fill;
             pnlFooter.Location = new Point(21, 620);
             pnlFooter.Name = "pnlFooter";
@@ -567,51 +568,61 @@ namespace QuanLyCuaHangThietBiCongNghe.GUI.Forms
             lblTongTien.TabIndex = 1;
             lblTongTien.Text = "0 VNĐ";
             // 
+            // pnlNut
+            // 
+            pnlNut.Controls.Add(btnLuuPhieuNhap);
+            pnlNut.Controls.Add(btnLamMoi);
+            pnlNut.Controls.Add(btnHuy);
+            pnlNut.Dock = DockStyle.Right;
+            pnlNut.Location = new Point(822, 0);
+            pnlNut.Name = "pnlNut";
+            pnlNut.Padding = new Padding(0, 7, 0, 0);
+            pnlNut.Size = new Size(400, 59);
+            pnlNut.TabIndex = 2;
+            pnlNut.WrapContents = false;
+            // 
             // btnLuuPhieuNhap
             // 
-            btnLuuPhieuNhap.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnLuuPhieuNhap.BackColor = Color.FromArgb(37, 99, 235);
             btnLuuPhieuNhap.Cursor = Cursors.Hand;
             btnLuuPhieuNhap.FlatAppearance.BorderSize = 0;
             btnLuuPhieuNhap.FlatStyle = FlatStyle.Flat;
             btnLuuPhieuNhap.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnLuuPhieuNhap.ForeColor = Color.White;
-            btnLuuPhieuNhap.Location = new Point(1842, 10);
+            btnLuuPhieuNhap.Location = new Point(3, 10);
             btnLuuPhieuNhap.Name = "btnLuuPhieuNhap";
             btnLuuPhieuNhap.Size = new Size(150, 38);
-            btnLuuPhieuNhap.TabIndex = 2;
+            btnLuuPhieuNhap.TabIndex = 0;
             btnLuuPhieuNhap.Text = "LƯU PHIẾU NHẬP";
             btnLuuPhieuNhap.UseVisualStyleBackColor = false;
             // 
             // btnLamMoi
             // 
-            btnLamMoi.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnLamMoi.BackColor = Color.FromArgb(239, 246, 255);
             btnLamMoi.Cursor = Cursors.Hand;
             btnLamMoi.FlatAppearance.BorderSize = 0;
             btnLamMoi.FlatStyle = FlatStyle.Flat;
             btnLamMoi.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnLamMoi.ForeColor = Color.FromArgb(30, 58, 138);
-            btnLamMoi.Location = new Point(2002, 10);
+            btnLamMoi.Location = new Point(159, 10);
             btnLamMoi.Name = "btnLamMoi";
             btnLamMoi.Size = new Size(115, 38);
-            btnLamMoi.TabIndex = 3;
+            btnLamMoi.TabIndex = 1;
             btnLamMoi.Text = "LÀM MỚI";
             btnLamMoi.UseVisualStyleBackColor = false;
             // 
             // btnHuy
             // 
-            btnHuy.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnHuy.BackColor = Color.FromArgb(254, 226, 226);
             btnHuy.Cursor = Cursors.Hand;
             btnHuy.FlatAppearance.BorderSize = 0;
             btnHuy.FlatStyle = FlatStyle.Flat;
             btnHuy.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnHuy.ForeColor = Color.FromArgb(185, 28, 28);
-            btnHuy.Location = new Point(2127, 10);
+            btnHuy.Location = new Point(280, 10);
             btnHuy.Name = "btnHuy";
             btnHuy.Size = new Size(100, 38);
-            btnHuy.TabIndex = 4;
+            btnHuy.TabIndex = 2;
             btnHuy.Text = "HỦY";
             btnHuy.UseVisualStyleBackColor = false;
             // 
@@ -637,6 +648,7 @@ namespace QuanLyCuaHangThietBiCongNghe.GUI.Forms
             tblSanPham.ResumeLayout(false);
             tblSanPham.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvChiTietNhap).EndInit();
+            pnlNut.ResumeLayout(false);
             pnlFooter.ResumeLayout(false);
             pnlFooter.PerformLayout();
             ResumeLayout(false);
