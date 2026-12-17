@@ -73,7 +73,11 @@ namespace QuanLyCuaHangThietBiCongNghe.GUI.Forms
 
         private void btnThemVaoDon_Click(object sender, EventArgs e)
         {
-            if (dgvSanPham.CurrentRow == null) return;
+            if (dgvSanPham.CurrentRow == null)
+            {
+                MessageBox.Show("Vui lòng chọn sản phẩm cần thêm vào đơn!", "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
             string maSP = dgvSanPham.CurrentRow.Cells["Mã SP"].Value.ToString();
             string tenSP = dgvSanPham.CurrentRow.Cells["Tên sản phẩm"].Value.ToString();
