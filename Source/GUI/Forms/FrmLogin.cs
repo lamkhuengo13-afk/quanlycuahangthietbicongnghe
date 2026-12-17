@@ -30,7 +30,7 @@ namespace QuanLyCuaHangThietBiCongNghe.GUI.Forms
                         "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                     this.Hide();
-                    FrmThemDonHang frm = new FrmThemDonHang(tk);
+                    FrmMain frm = new FrmMain(tk);
                     frm.ShowDialog();
                     this.Show();
                 }
