@@ -65,8 +65,8 @@ Phần mềm chạy trên máy tính Windows và kết nối tới SQL Server Lo
 | Bán hàng | [`FrmThemDonHang`](Source/GUI/Forms/FrmThemDonHang.cs) | `DonHangBUS` | Lập đơn hàng, giảm tồn kho |
 | Trang tổng quan | [`FrmMain`](Source/GUI/Forms/FrmMain.cs) | `PhienDangNhap` | Thẻ truy cập chức năng theo vai trò, đăng xuất |
 
-> [!IMPORTANT]
-> `FrmMain` đã được viết nhưng **chưa được nối vào luồng đăng nhập**. Ở phiên bản hiện tại, đăng nhập thành công sẽ mở thẳng `FrmThemDonHang`. Vì vậy, các Form nhân viên, sản phẩm và nhập hàng đã có mã nguồn nhưng chưa mở được khi chạy ứng dụng theo mặc định. Xem [mục 8.7](#87-mở-các-chức-năng-còn-lại) để biết cách mở.
+> [!NOTE]
+> Đăng nhập thành công sẽ mở `FrmMain`. Trang này hiện các thẻ chức năng theo vai trò: Người quản lý thấy cả 4 thẻ, Nhân viên không thấy thẻ Quản lý nhân viên.
 
 ### 2.2. Mô tả chi tiết
 
@@ -426,11 +426,11 @@ Trong SSMS, kết nối tới server `(localdb)\MSSQLLocalDB` bằng Windows Aut
 | 1 | [`01_CreateDatabase.sql`](Database/01_CreateDatabase.sql) | Tạo cơ sở dữ liệu nếu chưa tồn tại |
 | 2 | [`02_CreateTables.sql`](Database/02_CreateTables.sql) | Tạo 9 bảng |
 | 3 | [`03_CreateConstraints.sql`](Database/03_CreateConstraints.sql) | Tạo khóa ngoại, `UNIQUE` và `CHECK` |
-| 4 | [`04_InsertNhanVienNhom.sql`](Database/04_InsertNhanVienNhom.sql) | Thêm 3 nhân viên `NV004`, `NV005`, `NV006` |
+| 4 | [`04_InsertNhanVienNhom.sql`](Database/04_InsertNhanVienNhom.sql) | Thêm 3 nhân viên `NV004`, `NV005`, `NV006`, 2 nhà cung cấp `NCC001`, `NCC002` và 2 sản phẩm `SP001`, `SP002` (tồn kho bằng 0) |
 | 5 | [`05_InsertTaiKhoanMau.sql`](Database/05_InsertTaiKhoanMau.sql) | Thêm 3 tài khoản mẫu cho các nhân viên trên |
 
 > [!NOTE]
-> Repository chưa có tập lệnh dữ liệu mẫu cho sản phẩm, khách hàng và nhà cung cấp. Trên cơ sở dữ liệu mới tạo, danh sách sản phẩm khi lập đơn hàng sẽ trống. Sản phẩm có thể thêm bằng `FrmSanPham`; nhà cung cấp và khách hàng cần thêm trực tiếp trong SQL Server.
+> Tập lệnh `04` có sẵn nhà cung cấp và sản phẩm mẫu để lập phiếu nhập ngay. Sản phẩm mới có tồn kho bằng 0, nên cần nhập hàng trước thì mới bán được. Repository chưa có dữ liệu mẫu cho khách hàng; khi lập đơn hàng có thể chọn khách mua trực tiếp. Nhà cung cấp và khách hàng mới cần thêm trực tiếp trong SQL Server vì chưa có Form quản lý.
 
 ### 8.4. Kiểm tra chuỗi kết nối
 
@@ -462,19 +462,7 @@ Tập lệnh `05_InsertTaiKhoanMau.sql` tạo sẵn các tài khoản:
 
 Repository chỉ lưu **mật khẩu đã băm**, không công bố mật khẩu gốc. Vui lòng liên hệ nhóm thực hiện để nhận mật khẩu dùng thử.
 
-Để cấp tài khoản mới: đăng nhập bằng tài khoản Manager, đóng cửa sổ đơn hàng để quay lại màn hình đăng nhập, rồi chọn liên kết **Đăng ký ngay**.
-
-### 8.7. Mở các chức năng còn lại
-
-Để chạy thử trang tổng quan cùng các Form nhân viên, sản phẩm và nhập hàng, sửa dòng mở Form sau khi đăng nhập trong [`Source/GUI/Forms/FrmLogin.cs`](Source/GUI/Forms/FrmLogin.cs):
-
-```csharp
-// Hiện tại
-FrmThemDonHang frm = new FrmThemDonHang(tk);
-
-// Thay bằng
-FrmMain frm = new FrmMain(tk);
-```
+Để cấp tài khoản mới: đăng nhập bằng tài khoản Manager, đóng trang tổng quan bằng nút X (không bấm **Đăng xuất**) để quay lại màn hình đăng nhập, rồi chọn liên kết **Đăng ký ngay**.
 
 ---
 
@@ -512,12 +500,10 @@ Các chức năng đăng nhập, cấp tài khoản, quản lý nhân viên và 
 
 ### 9.3. Giới hạn hiện tại
 
-- `FrmMain` chưa được nối vào luồng đăng nhập (xem [mục 8.7](#87-mở-các-chức-năng-còn-lại)).
-- Đóng cửa sổ đơn hàng chưa kết thúc phiên đăng nhập; chức năng đăng xuất chỉ có trong `FrmMain`.
+- Đóng trang tổng quan bằng nút X chưa kết thúc phiên đăng nhập; chỉ nút **Đăng xuất** mới xóa phiên.
 - `FrmRegister` chỉ mở được từ màn hình đăng nhập, trong khi lại yêu cầu phiên của Người quản lý còn hiệu lực.
 - Chưa có giao diện quản lý khách hàng, nhà cung cấp và chưa xem lại hoặc hủy được đơn hàng, phiếu nhập đã lưu.
 - Mã đơn hàng được sinh theo số lượng đơn hiện có nên có thể trùng khi nhiều người lập đơn cùng lúc.
-- Nút "Hủy" trên Form nhập hàng chưa được gắn xử lý.
 - Danh mục loại sản phẩm và đơn vị tính đang khai báo cố định trong mã nguồn.
 - Chuỗi kết nối được viết trực tiếp trong mã nguồn, chưa tách ra tệp cấu hình.
 
@@ -539,8 +525,8 @@ Các nội dung dưới đây là **dự kiến**, chưa có trong phiên bản 
 
 **Hoàn thiện phiên bản hiện tại**
 
-- Mở trang tổng quan sau khi đăng nhập và đưa chức năng cấp tài khoản vào trang này.
-- Bổ sung tập lệnh dữ liệu mẫu cho sản phẩm, khách hàng và nhà cung cấp.
+- Đưa chức năng cấp tài khoản vào trang tổng quan.
+- Bổ sung tập lệnh dữ liệu mẫu cho khách hàng.
 - Sinh mã đơn hàng bên trong transaction, tương tự cách đang áp dụng cho phiếu nhập.
 
 **Mở rộng nghiệp vụ**
