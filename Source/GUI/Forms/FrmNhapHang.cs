@@ -28,6 +28,7 @@ namespace QuanLyCuaHangThietBiCongNghe.GUI.Forms
             btnThemSanPham.Click += btnThemSanPham_Click;
             btnLuuPhieuNhap.Click += btnLuuPhieuNhap_Click;
             btnLamMoi.Click += btnLamMoi_Click;
+            btnHuy.Click += btnHuy_Click;
             txtSoLuong.TextChanged += txtSoLuong_TextChanged;
             txtGiaNhap.TextChanged += txtGiaNhap_TextChanged;
         }
@@ -293,6 +294,12 @@ namespace QuanLyCuaHangThietBiCongNghe.GUI.Forms
         private void btnLamMoi_Click(object sender, EventArgs e)
         {
             ResetForm();
+        }
+
+        // Đóng form, không lưu phiếu đang nhập
+        private void btnHuy_Click(object sender, EventArgs e)
+        {
+            Close();
         }
 
         private void ResetForm()
