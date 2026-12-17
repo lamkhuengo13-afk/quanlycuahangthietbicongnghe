@@ -65,3 +65,63 @@ END;
 
 COMMIT TRANSACTION;
 GO
+
+-- Nha cung cap va san pham mau (ton kho = 0, tang khi lap phieu nhap)
+SET XACT_ABORT ON;
+
+BEGIN TRANSACTION;
+
+-- NCC001
+IF NOT EXISTS (
+    SELECT 1 FROM dbo.NhaCungCap
+    WHERE MaNhaCungCap = 'NCC001'
+)
+BEGIN
+    INSERT INTO dbo.NhaCungCap
+    (MaNhaCungCap, TenNhaCungCap, SoDienThoai, Email, DiaChi, TrangThai)
+    VALUES
+    ('NCC001', N'Công ty Thiết bị số Hà Nội', '0911000001',
+     N'ncc001@example.com', N'Hà Nội', 1);
+END;
+
+-- NCC002
+IF NOT EXISTS (
+    SELECT 1 FROM dbo.NhaCungCap
+    WHERE MaNhaCungCap = 'NCC002'
+)
+BEGIN
+    INSERT INTO dbo.NhaCungCap
+    (MaNhaCungCap, TenNhaCungCap, SoDienThoai, Email, DiaChi, TrangThai)
+    VALUES
+    ('NCC002', N'Công ty Phụ kiện máy tính Miền Bắc', '0911000002',
+     N'ncc002@example.com', N'Bắc Ninh', 1);
+END;
+
+-- SP001
+IF NOT EXISTS (
+    SELECT 1 FROM dbo.SanPham
+    WHERE MaSanPham = 'SP001'
+)
+BEGIN
+    INSERT INTO dbo.SanPham
+    (MaSanPham, TenSanPham, LoaiSanPham, ThuongHieu, DonViTinh, GiaBan, SoLuongTon, TrangThai)
+    VALUES
+    ('SP001', N'Chuột không dây M185', N'Chuột máy tính', N'Logitech',
+     N'Chiếc', 300000, 0, 1);
+END;
+
+-- SP002
+IF NOT EXISTS (
+    SELECT 1 FROM dbo.SanPham
+    WHERE MaSanPham = 'SP002'
+)
+BEGIN
+    INSERT INTO dbo.SanPham
+    (MaSanPham, TenSanPham, LoaiSanPham, ThuongHieu, DonViTinh, GiaBan, SoLuongTon, TrangThai)
+    VALUES
+    ('SP002', N'Màn hình 24 inch', N'Màn hình', N'Dell',
+     N'Chiếc', 2500000, 0, 1);
+END;
+
+COMMIT TRANSACTION;
+GO
